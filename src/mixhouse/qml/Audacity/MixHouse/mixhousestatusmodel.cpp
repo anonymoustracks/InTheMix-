@@ -3,7 +3,10 @@
  */
 #include "mixhousestatusmodel.h"
 
+#include <QCoreApplication>
 #include <QDesktopServices>
+#include <QSysInfo>
+#include <QUrlQuery>
 #include <QFileInfo>
 #include <QLocale>
 #include <QUrl>
@@ -318,3 +321,27 @@ QString MixHouseStatusModel::text() const { return m_text; }
 int MixHouseStatusModel::percent() const { return m_percent; }
 bool MixHouseStatusModel::canStop() const { return m_analysing; }
 QString MixHouseStatusModel::updateVersion() const { return m_updateVersion; }
+
+//! InTheMix beta: "BETA · Report a bug" opens the report form on the site with the
+//! platform, the InTheMix version and the OS version filled in.
+void MixHouseStatusModel::openReportBug()
+{
+#ifdef Q_OS_MACOS
+    const QString os = QStringLiteral("mac");
+#else
+    const QString os = QStringLiteral("win");
+#endif
+    QString version = QCoreApplication::applicationVersion();
+    if (version.isEmpty()) {
+        version = QStringLiteral("1.0");
+    }
+    QUrl url(QStringLiteral("https://anonymoustracks.com/inthemix/"));
+    QUrlQuery q;
+    q.addQueryItem(QStringLiteral("report"), QStringLiteral("1"));
+    q.addQueryItem(QStringLiteral("os"), os);
+    q.addQueryItem(QStringLiteral("v"), version);
+    q.addQueryItem(QStringLiteral("osv"), QSysInfo::prettyProductName());
+    url.setQuery(q);
+    url.setFragment(QStringLiteral("inthemix-report"));
+    QDesktopServices::openUrl(url);
+}

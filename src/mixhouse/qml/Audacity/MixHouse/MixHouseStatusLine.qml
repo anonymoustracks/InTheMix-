@@ -158,5 +158,33 @@ Item {
                 onClicked: status.openUpdate()
             }
         }
+
+        // InTheMix beta: always-visible way to send feedback
+        Rectangle {
+            id: betaPill
+            Layout.alignment: Qt.AlignVCenter
+            implicitWidth: betaLabel.implicitWidth + 20
+            height: 22
+            radius: 11
+            color: betaArea.containsMouse ? "#3a2a12" : "transparent"
+            border.color: "#E8A23B"
+            border.width: 1
+
+            StyledTextLabel {
+                id: betaLabel
+                anchors.centerIn: parent
+                color: "#E8A23B"
+                font.bold: true
+                text: qsTrc("mixhouse", "BETA · Report a bug")
+            }
+
+            MouseArea {
+                id: betaArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: status.openReportBug()
+            }
+        }
     }
 }

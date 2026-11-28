@@ -565,6 +565,7 @@ MenuItem* AppMenuModel::makeHelpMenu()
         //! application menu. About Qt carries no role, so it stays here in
         //! Help rather than being hoisted up beside it.
         makeMenuItem("glidemix-manual"),
+        makeMenuItem("report-bug"),
         makeMenuItem("show-onboarding"),
         makeMenuItem("glidemix-website"),
         makeSeparator(),

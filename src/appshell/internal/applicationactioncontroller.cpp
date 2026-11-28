@@ -48,6 +48,8 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QUrl>
+#include <QUrlQuery>
+#include <QSysInfo>
 
 #include "platform/macos/macostextexpanderguard.h"
 
@@ -104,6 +106,7 @@ void ApplicationActionController::init()
     dispatcher()->reg(this, "show-whats-new", [this]() { interactive()->open("audacity://whatsnew"); });
     dispatcher()->reg(this, "glidemix-website", [this]() { platformInteractive()->openUrl(std::string("https://anonymoustracks.com/inthemix/")); });
     dispatcher()->reg(this, "glidemix-manual", this, &ApplicationActionController::openUserGuide);
+    dispatcher()->reg(this, "report-bug", this, &ApplicationActionController::openReportBug);
     dispatcher()->reg(this, "glidemix-help", [this]() { platformInteractive()->openUrl(std::string("https://anonymoustracks.com/inthemix/")); });
     dispatcher()->reg(this, "online-handbook", this, &ApplicationActionController::openOnlineHandbookPage);
     dispatcher()->reg(this, "ask-help", this, &ApplicationActionController::openAskForHelpPage);
@@ -730,4 +733,27 @@ void ApplicationActionController::openUserGuide()
         }
     }
     QDesktopServices::openUrl(QUrl(QStringLiteral("https://anonymoustracks.com/inthemix-update/") + name));
+}
+
+//! InTheMix beta: Help > Report a bug opens the report form on the site, prefilled.
+void ApplicationActionController::openReportBug()
+{
+#ifdef Q_OS_MACOS
+    const QString os = QStringLiteral("mac");
+#else
+    const QString os = QStringLiteral("win");
+#endif
+    QString version = QCoreApplication::applicationVersion();
+    if (version.isEmpty()) {
+        version = QStringLiteral("1.0");
+    }
+    QUrl url(QStringLiteral("https://anonymoustracks.com/inthemix/"));
+    QUrlQuery q;
+    q.addQueryItem(QStringLiteral("report"), QStringLiteral("1"));
+    q.addQueryItem(QStringLiteral("os"), os);
+    q.addQueryItem(QStringLiteral("v"), version);
+    q.addQueryItem(QStringLiteral("osv"), QSysInfo::prettyProductName());
+    url.setQuery(q);
+    url.setFragment(QStringLiteral("inthemix-report"));
+    QDesktopServices::openUrl(url);
 }

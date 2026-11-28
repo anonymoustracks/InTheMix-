@@ -163,6 +163,14 @@ const UiActionList ApplicationUiActions::m_actions = {
              //: Action description: shown as a tooltip; can be a full sentence
              TranslatableString("action_description", "Open the InTheMix User Guide (PDF)")
              ),
+    UiAction("report-bug",
+             au::context::UiCtxAny,
+             au::context::CTX_ANY,
+             //: Action title: shown as a menu item or a button label; keep it short
+             TranslatableString("action", "&Report a bug…"),
+             //: Action description: shown as a tooltip; can be a full sentence
+             TranslatableString("action_description", "Send a bug report or an idea to Anonymous Tracks")
+             ),
     UiAction("glidemix-help",
              au::context::UiCtxAny,
              au::context::CTX_ANY,

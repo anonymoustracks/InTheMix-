@@ -63,6 +63,7 @@ public:
 
     Q_INVOKABLE void stop();
     Q_INVOKABLE void openUpdate();
+    Q_INVOKABLE void openReportBug();
 
     void classBegin() override {}
     void componentComplete() override;
