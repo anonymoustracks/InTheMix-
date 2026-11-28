@@ -160,6 +160,18 @@ jobs:
       - name: Install
         run: cmake --install build > install.log 2>&1 || { echo "::error title=Install failed::$(tail -n 30 install.log | tr '\n' '|' | sed 's/%/%25/g')"; exit 1; }
 
+      - name: Key analyzer (OpenKeyScan, from the GlideMix 1.3.13 DMG)
+        run: |
+          curl -fsSL -o gm.dmg "https://github.com/cristitm76/glidemix-releases/releases/download/v1.3.13/GlideMix-Beta-v1.3.13.dmg"
+          MNT=$(hdiutil attach -nobrowse -readonly gm.dmg | grep -o '/Volumes/.*' | head -1)
+          APP=$(find "$MNT" -maxdepth 1 -name '*.app' | head -1)
+          rm -rf dist/openkeyscan-analyzer
+          cp -R "$APP/Contents/Resources/openkeyscan-analyzer" dist/openkeyscan-analyzer
+          file dist/openkeyscan-analyzer/openkeyscan-analyzer
+          du -sh dist/openkeyscan-analyzer
+          hdiutil detach "$MNT"
+          rm -f gm.dmg
+
       - name: Package (DMG)
         run: |
           chmod +x buildscripts/packaging/MacOS/make_inthemix_mac.sh

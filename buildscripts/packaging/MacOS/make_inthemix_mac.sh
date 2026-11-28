@@ -83,6 +83,19 @@ if [ -n "$LEAKS" ]; then
     exit 1
 fi
 
+echo "== Key analyzer (OpenKeyScan, MIT)"
+# A program of its own (PyInstaller), taken from the GlideMix 1.3.13 DMG by
+# the workflow; found by findKeyAnalyzer() in openkeyscanclient.cpp. Without
+# it keys are not detected (BPM, grid and waveform still are).
+KEY_DIR="$APP/Contents/Resources/openkeyscan-analyzer"
+if [ -x "$OUT/openkeyscan-analyzer/openkeyscan-analyzer" ]; then
+    rm -rf "$KEY_DIR"
+    cp -R "$OUT/openkeyscan-analyzer" "$KEY_DIR"
+    du -sh "$KEY_DIR"
+else
+    echo "   not found in $OUT: keys will not be detected"
+fi
+
 echo "== Licences"
 mkdir -p "$APP/Contents/Resources/licenses"
 cp "$ROOT/LICENSE.txt" "$APP/Contents/Resources/licenses/InTheMix-LICENSE.txt"
@@ -99,6 +112,16 @@ find "$APP/Contents" -type f \( -name "*.dylib" -o -name "*.so" \) -print0 \
     | xargs -0 -P 4 -I {} codesign --force --sign - '{}'
 find "$APP/Contents/Frameworks" -maxdepth 1 -name "*.framework" -print0 2>/dev/null \
     | xargs -0 -I {} codesign --force --sign - '{}'
+# The key analyzer is a program of its own: hardened, with what PyTorch needs
+# (as GlideMix signs it).
+if [ -x "$KEY_DIR/openkeyscan-analyzer" ]; then
+    while IFS= read -r -d '' f; do
+        [ "$f" = "$KEY_DIR/openkeyscan-analyzer" ] && continue
+        codesign --force --sign - "$f"
+    done < <(find "$KEY_DIR" -type f -perm +111 ! -name "*.dylib" ! -name "*.so" -print0)
+    codesign --force --options runtime --entitlements "$HERE/key_analyzer_entitlements.plist" \
+        --sign - "$KEY_DIR/openkeyscan-analyzer"
+fi
 codesign --force --deep --options runtime \
     --entitlements "$HERE/macosx_entitlements.plist" \
     --sign - "$APP"
