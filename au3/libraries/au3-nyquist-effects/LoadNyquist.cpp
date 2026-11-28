@@ -117,7 +117,7 @@ wxString NyquistEffectsModule::GetVersion() const
 
 TranslatableString NyquistEffectsModule::GetDescription() const
 {
-    return TranslatableString("effects-nyquist", "Provides Nyquist Effects support to GlideMix");
+    return TranslatableString("effects-nyquist", "Provides Nyquist Effects support to InTheMix");
 }
 
 // ============================================================================

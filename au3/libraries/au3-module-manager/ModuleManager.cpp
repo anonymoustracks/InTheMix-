@@ -323,7 +323,7 @@ void ModuleManager::TryLoadModules(
                 TranslatableString("module-manager", "Yes"), TranslatableString("module-manager", "No"),
             }; // could add a button here for 'yes and remember that', and put it into the cfg file.  Needs more thought.
             int action = BasicUI::ShowMultiDialog(msg,
-                                                  TranslatableString("module-manager", "GlideMix Module Loader"),
+                                                  TranslatableString("module-manager", "InTheMix Module Loader"),
                                                   buttons,
                                                   "",
                                                   TranslatableString("module-manager", "Try and load this module?"),

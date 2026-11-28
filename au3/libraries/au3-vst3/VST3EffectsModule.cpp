@@ -173,7 +173,7 @@ wxString VST3EffectsModule::GetVersion() const
 
 TranslatableString VST3EffectsModule::GetDescription() const
 {
-    return TranslatableString("vst3", "Adds the ability to use VST3 effects in GlideMix.");
+    return TranslatableString("vst3", "Adds the ability to use VST3 effects in InTheMix.");
 }
 
 bool VST3EffectsModule::Initialize()

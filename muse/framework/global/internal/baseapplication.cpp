@@ -55,9 +55,9 @@ String BaseApplication::appName()
 
 String BaseApplication::appTitle()
 {
-    // GlideMix: the product name people see, e.g. as the title of
+    // InTheMix: the product name people see, e.g. as the title of
     // dialogs that don't set their own.
-    return String(u"GlideMix Studio");
+    return String(u"InTheMix");
 }
 
 bool BaseApplication::appUnstable()

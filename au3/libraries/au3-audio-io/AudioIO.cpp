@@ -824,7 +824,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions& options,
 #if (defined(__WXMAC__) || defined(__WXMSW__)) && wxCHECK_VERSION(3, 1, 0)
     // Don't want the system to sleep while audio I/O is active
     if (mPortStreamV19 != NULL && mLastPaError == paNoError) {
-        wxPowerResource::Acquire(wxPOWER_RESOURCE_SCREEN, wxString::FromUTF8(au3::trc("audio-io", "GlideMix Audio").c_str()));
+        wxPowerResource::Acquire(wxPOWER_RESOURCE_SCREEN, wxString::FromUTF8(au3::trc("audio-io", "InTheMix Audio").c_str()));
     }
 #endif
 

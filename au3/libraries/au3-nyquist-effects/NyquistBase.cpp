@@ -2060,7 +2060,7 @@ bool NyquistBase::Parse(
             // This is an unsupported plug-in version
             mOK = false;
             mInitError
-                =TranslatableString("effects-nyquist", "This version of GlideMix does not support Nyquist plug-in version %1")
+                =TranslatableString("effects-nyquist", "This version of InTheMix does not support Nyquist plug-in version %1")
                   .Format(v);
             return true;
         }

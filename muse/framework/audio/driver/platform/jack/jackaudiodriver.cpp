@@ -130,7 +130,7 @@ bool JackAudioDriver::open(const Spec& spec, Spec* activeSpec)
     //  const char *clientName =
     //      outputDevice().c_str() == "default" ? "MuseScore" :
     //      outputDevice().c_str();
-    const char* clientName = "GlideMix";
+    const char* clientName = "InTheMix";
     LOGI() << "clientName: " << clientName;
 
     jack_status_t status;

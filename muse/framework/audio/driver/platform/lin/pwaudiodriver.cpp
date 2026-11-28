@@ -460,7 +460,7 @@ PwStream::PwStream(pw_core* core, const IAudioDriver::Spec& spec, const std::str
     auto builder = SPA_POD_BUILDER_INIT(buf, sizeof(buf));
     const spa_pod* param = spa_format_audio_raw_build(&builder, SPA_PARAM_EnumFormat, &formatInfo);
 
-    m_stream = pw_stream_new(m_core, "GlideMix", props);
+    m_stream = pw_stream_new(m_core, "InTheMix", props);
 
     pw_stream_add_listener(m_stream, &m_hook, &m_events, this);
 

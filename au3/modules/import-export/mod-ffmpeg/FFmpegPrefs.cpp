@@ -103,7 +103,7 @@ void OnFFmpegFindButton(State& state)
     if (!locate) {
         int response = AudacityMessageBox(
             XO(
-                "GlideMix has automatically detected valid FFmpeg libraries.\nDo you still want to locate them manually?"),
+                "InTheMix has automatically detected valid FFmpeg libraries.\nDo you still want to locate them manually?"),
             XO("Success"),
             wxCENTRE | wxYES_NO | wxNO_DEFAULT | wxICON_QUESTION);
         if (response == wxYES) {

@@ -490,9 +490,9 @@ bool AUPImportFileHandle::Open()
         if (!wxStrncmp(buf, wxT("AudacityProject"), 15)) {
             ImportUtils::ShowMessageBox(
                 XO("This project was saved by Audacity version 1.0 or earlier. The format has\n"
-                   "changed and this version of GlideMix is unable to import the project.\n\n"
+                   "changed and this version of InTheMix is unable to import the project.\n\n"
                    "Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-                   "you may import it with this version of GlideMix."));
+                   "you may import it with this version of InTheMix."));
             return false;
         }
 
@@ -753,7 +753,7 @@ bool AUPImportFileHandle::HandleNoteTrack(XMLTagHandler*& handler)
     return true;
 #else
     ImportUtils::ShowMessageBox(
-        XO("MIDI tracks found in project file, but this build of GlideMix does not include MIDI support, bypassing track."));
+        XO("MIDI tracks found in project file, but this build of InTheMix does not include MIDI support, bypassing track."));
     return false;
 #endif
 }

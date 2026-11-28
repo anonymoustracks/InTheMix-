@@ -793,7 +793,7 @@ bool ProjectFileIO::CheckVersion()
 
     // It's a database that SQLite recognizes, but it's not one of ours
     if (wxStrtoul<char**>(result, nullptr, 10) != ProjectFileID) {
-        SetError(TranslatableString("project-file-io", "This is not a GlideMix project file"));
+        SetError(TranslatableString("project-file-io", "This is not a InTheMix project file"));
         return false;
     }
 
@@ -809,7 +809,7 @@ bool ProjectFileIO::CheckVersion()
     // process it since we can't trust anything about it.
     if (ProjectSchemaVersion < version) {
         SetError(
-            TranslatableString("project-file-io", "This project was created with a newer version of GlideMix.\n\nYou will need to upgrade to open it.")
+            TranslatableString("project-file-io", "This project was created with a newer version of InTheMix.\n\nYou will need to upgrade to open it.")
             );
         return false;
     }
@@ -1408,7 +1408,7 @@ bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
         ShowError(*ProjectFramePlacement(&mProject),
                   TranslatableString("project-file-io", "Error Writing to File"),
                   //: %1 is the file path
-                  TranslatableString("project-file-io", "GlideMix failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
+                  TranslatableString("project-file-io", "InTheMix failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
                   .Format(dst),
                   "Error:_Disk_full_or_not_writable"
                   );
@@ -1799,14 +1799,14 @@ void ProjectFileIO::SetProjectTitle(int number)
     if (number >= 0) {
         name
             =/*: %1 is the project number, %2 is the project name.*/
-              TranslatableString("project-file-io", "[Project %1] GlideMix “%2”")
+              TranslatableString("project-file-io", "[Project %1] InTheMix “%2”")
               .Format(number + 1,
                       name.empty() ? TranslatableString("project-file-io", "<untitled>") : TranslatableString::untranslatable((const char*)name))
               .Translation();
     }
     // If we are not showing numbers, then <untitled> shows as 'Audacity'.
     else if (name.empty()) {
-        name = _TS("GlideMix");
+        name = _TS("InTheMix");
     }
 
     if (mRecovered) {

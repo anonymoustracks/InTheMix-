@@ -147,7 +147,7 @@ wxString AudioUnitEffectsModule::GetVersion() const
 
 TranslatableString AudioUnitEffectsModule::GetDescription() const
 {
-    return TranslatableString("audio-unit", "Provides Audio Unit Effects support to GlideMix");
+    return TranslatableString("audio-unit", "Provides Audio Unit Effects support to InTheMix");
 }
 
 // ============================================================================

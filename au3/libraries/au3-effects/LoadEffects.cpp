@@ -101,7 +101,7 @@ wxString BuiltinEffectsModule::GetVersion() const
 
 TranslatableString BuiltinEffectsModule::GetDescription() const
 {
-    return TranslatableString("effects", "Provides built-in effects to GlideMix");
+    return TranslatableString("effects", "Provides built-in effects to InTheMix");
 }
 
 // ============================================================================
