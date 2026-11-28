@@ -1,0 +1,60 @@
+# InTheMix by Anonymous Tracks -- the key analyzer (OpenKeyScan, MIT,
+# github.com/rekordcloud/openkeyscan-analyzer) as GlideMix 1.3.13 ships it,
+# ready-built (PyInstaller): taken out of the official GlideMix 1.3.13
+# installer (Windows) and DMG (Mac) on a throwaway runner, and attached to
+# the run as artifacts. Run it from the Actions tab ("Run workflow").
+name: Key analyzer (from GlideMix 1.3.13)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ "keyanalyzer-*" ]
+
+env:
+  GM_URL: https://github.com/cristitm76/glidemix-releases/releases/download/v1.3.13
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Install GlideMix 1.3.13 on the runner and copy the key analyzer
+        shell: pwsh
+        run: |
+          curl.exe -fsSL -o gm.exe "$env:GM_URL/GlideMix-Beta-v1.3.13-x64-setup.exe"
+          Start-Process .\gm.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS','/DIR=C:\gm' -Wait
+          $exe = Get-ChildItem C:\gm -Recurse -Filter openkeyscan-analyzer.exe | Select-Object -First 1
+          if (-not $exe) { Get-ChildItem C:\gm -Depth 2 | Select-Object FullName; throw "openkeyscan-analyzer.exe not found" }
+          "found: $($exe.FullName)"
+          New-Item -ItemType Directory out | Out-Null
+          Copy-Item $exe.Directory.FullName out\openkeyscan-analyzer -Recurse
+          "{0:N1} MB" -f ((Get-ChildItem out -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+          Get-ChildItem out\openkeyscan-analyzer | Select-Object -First 30 Name,Length | Format-Table | Out-String -Width 200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-analyzer-windows
+          path: out
+          retention-days: 30
+
+  mac:
+    runs-on: macos-15
+    steps:
+      - name: Open the GlideMix 1.3.13 DMG and copy the key analyzer
+        run: |
+          curl -fsSL -o gm.dmg "$GM_URL/GlideMix-Beta-v1.3.13.dmg"
+          MNT=$(hdiutil attach -nobrowse -readonly gm.dmg | grep -o '/Volumes/.*' | head -1)
+          echo "mounted: $MNT"; ls "$MNT"
+          APP=$(find "$MNT" -maxdepth 1 -name '*.app' | head -1)
+          KD="$APP/Contents/Resources/openkeyscan-analyzer"
+          [ -x "$KD/openkeyscan-analyzer" ] || { find "$APP" -maxdepth 4 -iname '*openkey*'; exit 1; }
+          file "$KD/openkeyscan-analyzer"
+          lipo -info "$KD/openkeyscan-analyzer" || true
+          du -sh "$KD"
+          mkdir -p out
+          tar -C "$APP/Contents/Resources" -czf out/openkeyscan-analyzer-mac.tar.gz openkeyscan-analyzer
+          ls -la out
+          hdiutil detach "$MNT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-analyzer-mac
+          path: out
+          retention-days: 90
