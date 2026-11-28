@@ -41,6 +41,12 @@ Add-Licence "beat_this_cpp" "$src\src\mixhouse\thirdparty\beat_this_cpp\LICENSE"
 Add-Licence "qm-dsp" "$src\src\mixhouse\thirdparty\qm-dsp\COPYING"
 Add-Licence "mp3guessenc" "$src\src\mixhouse\thirdparty\mp3guessenc\COPYING"
 Add-Licence "ableton link" "$src\thirdparty\link\LICENSE.md"
+# Key analyzer (OpenKeyScan, MIT): bin\openkeyscan-analyzer, from the GlideMix
+# 1.3.13 installer (.github/workflows/key-analyzer.yml), copied into install\bin.
+if (-not (Test-Path "$Stage\bin\openkeyscan-analyzer\openkeyscan-analyzer.exe")) {
+    Write-Warning "No key analyzer in $Install\bin: keys will not be detected"
+}
+Add-Licence "openkeyscan (MIT)" "$src\buildscripts\packaging\openkeyscan-LICENSE.txt"
 Add-Licence "onnxruntime" "D:\InTheMix\downloads\ort_nuget\LICENSE"
 Add-Licence "onnxruntime" "D:\InTheMix\downloads\ort_nuget\ThirdPartyNotices.txt"
 Add-Licence "font manrope (OFL)" "$src\muse\framework\ui\data\manrope\OFL.txt"

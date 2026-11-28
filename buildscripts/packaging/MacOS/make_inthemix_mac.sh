@@ -100,6 +100,7 @@ echo "== Licences"
 mkdir -p "$APP/Contents/Resources/licenses"
 cp "$ROOT/LICENSE.txt" "$APP/Contents/Resources/licenses/InTheMix-LICENSE.txt"
 cp "$ROOT/BUILDING-INTHEMIX.md" "$APP/Contents/Resources/licenses/THIRD-PARTY.md"
+cp "$ROOT/buildscripts/packaging/openkeyscan-LICENSE.txt" "$APP/Contents/Resources/licenses/OpenKeyScan-LICENSE.txt"
 
 echo "== User guide"
 cp "$ROOT/share/docs/InTheMix-User-Guide.pdf" "$APP/Contents/Resources/InTheMix-User-Guide.pdf"
