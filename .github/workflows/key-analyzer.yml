@@ -16,12 +16,18 @@ env:
 jobs:
   windows:
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - name: Install GlideMix 1.3.13 on the runner and copy the key analyzer
         shell: pwsh
         run: |
           curl.exe -fsSL -o gm.exe "$env:GM_URL/GlideMix-Beta-v1.3.13-x64-setup.exe"
-          Start-Process .\gm.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS','/DIR=C:\gm' -Wait
+          # Wait for the installer only (Start-Process -Wait also waits for
+          # the app it may launch at the end), then close that app.
+          $p = Start-Process .\gm.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS','/SP-','/DIR=C:\gm' -PassThru
+          if (-not $p.WaitForExit(900000)) { throw "installer did not finish in 15 minutes" }
+          Start-Sleep 5
+          Get-Process | Where-Object { $_.Path -like 'C:\gm\*' } | Stop-Process -Force -ErrorAction SilentlyContinue
           $exe = Get-ChildItem C:\gm -Recurse -Filter openkeyscan-analyzer.exe | Select-Object -First 1
           if (-not $exe) { Get-ChildItem C:\gm -Depth 2 | Select-Object FullName; throw "openkeyscan-analyzer.exe not found" }
           "found: $($exe.FullName)"
