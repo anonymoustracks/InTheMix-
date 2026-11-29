@@ -1352,29 +1352,40 @@ double MixHouseBeatGrids::lockedClipStart(const trackedit::ClipKey& key, double 
     if (!viewState || !viewState->isSnapEnabled()) {
         return proposedStart;
     }
+    // InTheMix (29/11, two videos "the song jumps back and forth"): the magnet
+    // as MixMeister's. Before, the song was locked to the grid first and the
+    // magnet (a bar or more of reach) measured from that locked spot: a grid
+    // step moved it in or out of reach, so near an OUT the song flipped
+    // between the two at every small mouse move. Now the magnet looks at where
+    // the mouse puts the song: its IN within a few pixels of another song's
+    // OUT (or its OUT of another's IN) sticks exactly there, on the beat;
+    // anywhere else the song follows the Snap grid. One answer per mouse
+    // position, so nothing flips.
     const double locked = barLockedClipStart(key, proposedStart);
     if (pxPerSec <= 0.0) {
         return locked;
     }
-    // Strong enough to feel, as MixMeister's does: 40 pixels, never less
-    // than a bar when zoomed right in, and never more than 8 bars when
-    // zoomed out (40 px could be a minute: the clip jumped away).
-    // GlideMix: 80 pixels, the same reach as a library drop, 1 to 64 bars.
-    // 40 px / 8 bars (15 s) let drags land a minute off the OUT unlinked.
-    constexpr double kMagnetPx = 80.0;
-    constexpr double kMagnetMaxBars = 64.0;
     const auto project = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
     const trackedit::TimeSignature ts = project ? project->timeSignature() : trackedit::TimeSignature {};
-    const double bar = ts.tempo > 0.0 ? 60.0 / ts.tempo * (4.0 / std::max(1, ts.lower)) * std::max(1, ts.upper) : 2.0;
-    const double snapped = magneticClipStart(key, locked, std::clamp(kMagnetPx / pxPerSec, bar, bar * kMagnetMaxBars));
-    // InTheMix (23/11, "it goes a bit out of time"): the magnet pulls IN onto
-    // OUT, and a flag a little off the beat took the whole song off the beats.
-    // The pull is whole beats only, so the song stays on the grid it locked to.
-    const double beatLen = ts.tempo > 0.0 ? 60.0 / ts.tempo * (4.0 / std::max(1, ts.lower)) : 0.0;
-    if (beatLen > 0.0 && snapped != locked) {
-        return std::max(0.0, locked + std::round((snapped - locked) / beatLen) * beatLen);
+    if (ts.tempo <= 0.0) {
+        return locked;
     }
-    return snapped;
+    const double beatLen = 60.0 / ts.tempo * (4.0 / std::max(1, ts.lower));
+    const double barLen = beatLen * std::max(1, ts.upper);
+    constexpr double kMagnetPx = 16.0;
+    const double reach = std::min(kMagnetPx / pxPerSec, barLen / 2.0);
+    const double target = magneticClipStart(key, proposedStart, reach);
+    if (target == proposedStart) {
+        return locked;
+    }
+    // On the beat even if a flag sits a little off it (23/11, "it goes a bit
+    // out of time"): the song's bar 1 stays on the project's beats.
+    const double onGrid = barLockedClipStart(key, target);
+    const double grid = syncGridSec();
+    if (grid > 0.0 && grid < beatLen) {
+        return onGrid;
+    }
+    return std::max(0.0, onGrid + std::round((target - onGrid) / beatLen) * beatLen);
 }
 
 double MixHouseBeatGrids::magneticClipStart(const trackedit::ClipKey& key, double locked, double thresholdSec) const
@@ -2280,18 +2291,12 @@ double MixHouseBeatGrids::syncGridSec() const
         break;
     case SnapType::Beat: unit = quarter * (4.0 / ts.lower);
         break;
-    case SnapType::Smart: {
-        // The same rule the timeline's Smart snap uses: the finest unit still
-        // wide enough to aim at, from the bar down to a quarter of a beat.
-        constexpr double kMinPixels = 24.0;
-        const double beat = quarter * (4.0 / ts.lower);
-        const double zoom = viewState->zoomState().zoom;
+    case SnapType::Smart:
+        // InTheMix (29/11): songs move by whole bars unless the user picks a
+        // finer Snap (1/2, 1/4, 1/8...). Smart followed the zoom, so zoomed in
+        // a song went by half beats and jumped back and forth.
         unit = bar;
-        while (zoom > 0.0 && unit / 2.0 >= beat / 4.0 && (unit / 2.0) * zoom >= kMinPixels) {
-            unit /= 2.0;
-        }
         break;
-    }
     default:
         return bar;   // seconds, samples, frames: not musical
     }
@@ -2329,13 +2334,7 @@ double MixHouseBeatGrids::barLockedClipStart(const trackedit::ClipKey& key, doub
     const double bar1Offset = anchor * clip->GetStretchRatio() - clip->GetTrimLeft();
     // The Snap grid (a bar unless Snap says otherwise): bar 1 of the track on its lines.
     const double beatLen = (60.0 / ts.tempo) * (4.0 / ts.lower);
-    // InTheMix (29/11, video "the song jumps half a beat while I drag it"):
-    // a song never lands between beats. Smart snap zoomed in (or 1/8, 1/16,
-    // triplets) made the unit half a beat or less, so the song flipped
-    // between the beat and the off-beat at every small mouse move, and the
-    // magnet's whole-beat pull kept it on the off-beat.
-    const double gridSec = syncGridSec() > 0.0 ? syncGridSec() : (60.0 / ts.tempo) * (4.0 / ts.lower) * ts.upper;
-    const double barLen = std::max(gridSec, beatLen);
+    const double barLen = syncGridSec() > 0.0 ? syncGridSec() : (60.0 / ts.tempo) * (4.0 / ts.lower) * ts.upper;
 
     double bar = std::round((proposedStart + bar1Offset) / barLen) * barLen;
     // The clip can't start before 0. Bar 1 of the project is still allowed
