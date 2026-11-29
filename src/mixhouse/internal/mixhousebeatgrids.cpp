@@ -2328,14 +2328,20 @@ double MixHouseBeatGrids::barLockedClipStart(const trackedit::ClipKey& key, doub
     const double anchor = grid.downbeatSec >= 0.0 ? grid.downbeatSec : grid.firstBeatSec;
     const double bar1Offset = anchor * clip->GetStretchRatio() - clip->GetTrimLeft();
     // The Snap grid (a bar unless Snap says otherwise): bar 1 of the track on its lines.
-    const double barLen = syncGridSec() > 0.0 ? syncGridSec() : (60.0 / ts.tempo) * (4.0 / ts.lower) * ts.upper;
+    const double beatLen = (60.0 / ts.tempo) * (4.0 / ts.lower);
+    // InTheMix (29/11, video "the song jumps half a beat while I drag it"):
+    // a song never lands between beats. Smart snap zoomed in (or 1/8, 1/16,
+    // triplets) made the unit half a beat or less, so the song flipped
+    // between the beat and the off-beat at every small mouse move, and the
+    // magnet's whole-beat pull kept it on the off-beat.
+    const double gridSec = syncGridSec() > 0.0 ? syncGridSec() : (60.0 / ts.tempo) * (4.0 / ts.lower) * ts.upper;
+    const double barLen = std::max(gridSec, beatLen);
 
     double bar = std::round((proposedStart + bar1Offset) / barLen) * barLen;
     // The clip can't start before 0. Bar 1 of the project is still allowed
     // when the track's lead-in before its first downbeat is at most a beat:
     // the clip sits at 0 while dragged and the lead-in is trimmed on drop
     // (seatBarOneAtProjectStart).
-    const double beatLen = (60.0 / ts.tempo) * (4.0 / ts.lower);
     while (bar - bar1Offset < 0.0) {
         if (bar1Offset - bar <= beatLen + 1e-9) {
             return 0.0;
