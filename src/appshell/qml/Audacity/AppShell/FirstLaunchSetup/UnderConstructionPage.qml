@@ -10,7 +10,7 @@ import Audacity.AppShell
 
 Page {
     title: qsTrc("appshell/gettingstarted", "Beta")
-    explanation: qsTrc("appshell/gettingstarted", "InTheMix is in beta: new features and fixes come out almost every week. Found a bug or have an idea? Tell us on Discord (discord.gg/EvWwBAvfuE).")
+    explanation: qsTrc("appshell/gettingstarted", "InTheMix is in beta: new features and fixes come out regularly. Found a bug or have an idea? Tell us with Help > Report a bug, or the BETA button at the bottom.")
 
     titleContentSpacing: 12
 

@@ -77,8 +77,10 @@ elseif(OS_IS_MAC)
     if (NOT MACOSX_BUNDLE_BUNDLE_VERSION)
         set(MACOSX_BUNDLE_BUNDLE_VERSION ${MUSE_APP_VERSION})
     endif()
-    set(SPARKLE_APPCAST_URL "https://raw.githubusercontent.com/cristitm76/glidemix-releases/main/appcast.xml")
-    set(SPARKLE_PUBLIC_ED_KEY "eRbh9MVX7hof5g1t/DCwUY/HbP3m0sXR/UTiAQYhfLo=")
+    # InTheMix: our own feed, never GlideMix's (an updater app reading the old
+    # one offered GlideMix's DMG as an "update"). No GlideMix signing key.
+    set(SPARKLE_APPCAST_URL "https://anonymoustracks.com/inthemix-update/appcast.xml")
+    set(SPARKLE_PUBLIC_ED_KEY "")
     set(MACOSX_BUNDLE_COPYRIGHT "Copyright © 1999-2026. Published under the GNU General Public License version 3.")
 
     set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_RPATH};${QT_INSTALL_LIBS};@loader_path/../Frameworks")

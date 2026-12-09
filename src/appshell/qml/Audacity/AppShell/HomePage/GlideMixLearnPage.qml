@@ -18,33 +18,29 @@ Rectangle {
         id: learnModel
     }
 
-    readonly property string releasesUrl: "https://github.com/cristitm76/glidemix-releases"
+    // InTheMix: every card leads to InTheMix's own guide, site and bug reports
+    // (they led to glidemix.com, GlideMix's changelog, Discord and Reddit).
+    readonly property string siteUrl: "https://anonymoustracks.com/inthemix/"
 
     readonly property var cards: [
         { icon: IconCode.LEARN, title: qsTrc("appshell", "Getting started"),
           text: qsTrc("appshell", "What InTheMix does and how a mix comes together, with pictures."),
-          button: qsTrc("appshell", "Open the guide"), url: "https://glidemix.com/manual#first-mix" },
+          button: qsTrc("appshell", "Open the guide"), action: "glidemix-manual" },
         { icon: IconCode.LEARN, title: qsTrc("appshell", "Using rekordbox or Lexicon?"),
           text: qsTrc("appshell", "Fastest start: analyse your library there first, then open it here. Those songs keep their grids, keys and cues and need no analysis."),
-          button: qsTrc("appshell", "How it works"), url: "https://glidemix.com/manual#rekordbox-lexicon" },
+          button: qsTrc("appshell", "Open the guide"), action: "glidemix-manual" },
         { icon: IconCode.STAR, title: qsTrc("appshell", "What's new"),
-          text: qsTrc("appshell", "Every version and what changed, from the first build on."),
-          button: qsTrc("appshell", "Read the changelog"), url: root.releasesUrl + "/blob/main/CHANGELOG.md" },
+          text: qsTrc("appshell", "What changed in this version of InTheMix."),
+          button: qsTrc("appshell", "See what's new"), action: "show-whats-new" },
         { icon: IconCode.SHORTCUTS, title: qsTrc("appshell", "Keyboard shortcuts"),
           text: qsTrc("appshell", "Every shortcut in one list, searchable, and yours to change."),
           button: qsTrc("appshell", "Show shortcuts"), action: "show-shortcuts" },
-        { icon: IconCode.GLOBE, title: qsTrc("appshell", "Community"),
-          text: qsTrc("appshell", "Ask questions, share mixes and ideas with other DJs on Discord."),
-          button: qsTrc("appshell", "Join on Discord"), url: "https://discord.gg/EvWwBAvfuE" },
-        { icon: IconCode.GLOBE, title: qsTrc("appshell", "r/GlideMix on Reddit"),
-          text: qsTrc("appshell", "Show your mixes, find tips and tell us what to build next."),
-          button: qsTrc("appshell", "Open r/GlideMix"), url: "https://www.reddit.com/r/GlideMix/" },
-        { icon: IconCode.GLOBE, title: qsTrc("appshell", "glidemix.com"),
-          text: qsTrc("appshell", "The website: the full manual, answers to common questions, downloads and pricing."),
-          button: qsTrc("appshell", "Open the Manual"), url: "https://glidemix.com/manual" },
+        { icon: IconCode.GLOBE, title: qsTrc("appshell", "anonymoustracks.com"),
+          text: qsTrc("appshell", "The InTheMix page: the latest version for Windows and Mac."),
+          button: qsTrc("appshell", "Open the website"), url: root.siteUrl },
         { icon: IconCode.QUESTION_MARK, title: qsTrc("appshell", "Help and support"),
-          text: qsTrc("appshell", "Something not working? Write to us, we answer every message."),
-          button: "support@glidemix.com", url: "mailto:support@glidemix.com" },
+          text: qsTrc("appshell", "Something not working? Tell us what happened and we will look into it."),
+          button: qsTrc("appshell", "Report a bug"), action: "report-bug" },
         { icon: IconCode.INFO, title: qsTrc("appshell", "Licence"),
           text: qsTrc("appshell", "Enter your key, buy InTheMix, or free this computer for another one."),
           button: qsTrc("appshell", "Open licence"), action: "show-licence" }

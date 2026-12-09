@@ -177,7 +177,7 @@ const UiActionList ApplicationUiActions::m_actions = {
              //: Action title: shown as a menu item or a button label; keep it short
              TranslatableString("action", "Help and &FAQ"),
              //: Action description: shown as a tooltip; can be a full sentence
-             TranslatableString("action_description", "Answers to common questions on glidemix.com")
+             TranslatableString("action_description", "The InTheMix page on anonymoustracks.com")
              ),
     UiAction("show-whats-new",
              au::context::UiCtxAny,
