@@ -357,11 +357,16 @@ bool ClipPluginAutomationModel::commitColor(const QVariantList& segments)
         add(s.value("startTime").toDouble(), s.value("startValue").toDouble());
         if (i + 1 == segments.size()) { add(s.value("endTime").toDouble(), s.value("endValue").toDouble()); }
     }
-    // The filter effect is added to the track when the line first leaves "open".
+    // The filter effect is added to the track when the line first leaves "open"
+    // -- or gets a point of its own. InTheMix (09/12, "Add point here on the
+    // Filter line adds nothing"): a new point starts at the line's height, so
+    // on an open line nothing was stored (no filter on the track yet) and the
+    // point vanished. An open filter does not change the sound.
     const bool open = std::all_of(lpf.begin(), lpf.end(), [](const auto& p) { return p.yValue > 0.999; })
                       && std::all_of(hpf.begin(), hpf.end(), [](const auto& p) { return p.yValue < 0.001; });
-    clipGainInteraction()->setClipEffectPoints(m_key.key, filter, "lpf", lpf, !open);
-    clipGainInteraction()->setClipEffectPoints(m_key.key, filter, "hpf", hpf, !open);
+    const bool hasPoints = segments.size() > 1;
+    clipGainInteraction()->setClipEffectPoints(m_key.key, filter, "lpf", lpf, !open || hasPoints);
+    clipGainInteraction()->setClipEffectPoints(m_key.key, filter, "hpf", hpf, !open || hasPoints);
     projectHistory()->pushHistoryState("Edited the Color line", "Color line");
     emit changed();
     return true;
