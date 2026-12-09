@@ -117,7 +117,7 @@ void MixHouseLicence::activate(const QString& rawKey, Done done)
     const QString key = rawKey.trimmed();
     const LicenceTier tier = tierForKey(key);
     if (tier == LicenceTier::Demo) {
-        done(false, QObject::tr("This is not a InTheMix licence key. It starts with GLIDEMIX."));
+        done(false, QObject::tr("This is not a valid licence key."));
         return;
     }
     QJsonObject body;
