@@ -35,9 +35,9 @@ StyledDialogView {
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.WordWrap
                 textFormat: Text.MarkdownText
-                text: "**InTheMix Beta v1.0.1**\n\n"
-                      + "- **Added automatic key detection.**\n"
-                      + "- **Filter line points fixed.**"
+                text: "**InTheMix Beta v1.0.2**\n\n"
+                      + "- **Licence page removed: InTheMix is free.**\n"
+                      + "- **Cleaner About and file properties.**"
             }
         }
 
