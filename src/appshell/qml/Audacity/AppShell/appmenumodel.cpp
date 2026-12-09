@@ -569,7 +569,7 @@ MenuItem* AppMenuModel::makeHelpMenu()
         makeMenuItem("show-onboarding"),
         makeMenuItem("glidemix-website"),
         makeSeparator(),
-        makeMenuItem("show-licence"),
+        // InTheMix is free: no licence item (GlideMix's sold keys).
         makeMenuItem("show-shortcuts"),
         makeSeparator(),
         makeMenuItem("about-audacity", MenuItemRole::AboutRole),

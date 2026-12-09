@@ -40,10 +40,8 @@ Rectangle {
           button: qsTrc("appshell", "Open the website"), url: root.siteUrl },
         { icon: IconCode.QUESTION_MARK, title: qsTrc("appshell", "Help and support"),
           text: qsTrc("appshell", "Something not working? Tell us what happened and we will look into it."),
-          button: qsTrc("appshell", "Report a bug"), action: "report-bug" },
-        { icon: IconCode.INFO, title: qsTrc("appshell", "Licence"),
-          text: qsTrc("appshell", "Enter your key, buy InTheMix, or free this computer for another one."),
-          button: qsTrc("appshell", "Open licence"), action: "show-licence" }
+          button: qsTrc("appshell", "Report a bug"), action: "report-bug" }
+        // InTheMix is free: no Licence card (GlideMix's sold keys).
     ]
 
     StyledFlickable {
