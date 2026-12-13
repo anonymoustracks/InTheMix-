@@ -22,6 +22,7 @@
 #include "applicationactioncontroller.h"
 
 #include "global/settings.h"
+#include "global/io/inthemixlogs.h"
 #include "appshell/interfacesize.h"
 
 #include <QProcess>
@@ -107,6 +108,7 @@ void ApplicationActionController::init()
     dispatcher()->reg(this, "glidemix-website", [this]() { platformInteractive()->openUrl(std::string("https://anonymoustracks.com/inthemix/")); });
     dispatcher()->reg(this, "glidemix-manual", this, &ApplicationActionController::openUserGuide);
     dispatcher()->reg(this, "report-bug", this, &ApplicationActionController::openReportBug);
+    dispatcher()->reg(this, "open-log-folder", this, &ApplicationActionController::openLogFolder);
     dispatcher()->reg(this, "glidemix-help", [this]() { platformInteractive()->openUrl(std::string("https://anonymoustracks.com/inthemix/")); });
     dispatcher()->reg(this, "online-handbook", this, &ApplicationActionController::openOnlineHandbookPage);
     dispatcher()->reg(this, "ask-help", this, &ApplicationActionController::openAskForHelpPage);
@@ -756,4 +758,13 @@ void ApplicationActionController::openReportBug()
     url.setQuery(q);
     url.setFragment(QStringLiteral("inthemix-report"));
     QDesktopServices::openUrl(url);
+}
+
+//! InTheMix: Help > Open log folder shows the folder with the log files,
+//! so a crash report can attach the newest one.
+void ApplicationActionController::openLogFolder()
+{
+    const QString dir = muse::io::inTheMixLogsPath().toQString();
+    QDir().mkpath(dir);
+    QDesktopServices::openUrl(QUrl::fromLocalFile(dir));
 }

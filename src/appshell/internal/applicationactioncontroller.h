@@ -118,6 +118,7 @@ private:
     void openOnlineHandbookPage();
     void openUserGuide();
     void openReportBug();
+    void openLogFolder();
     void openAskForHelpPage();
     void openPreferencesDialog();
     void openAudioSettingsDialog();

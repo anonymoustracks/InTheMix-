@@ -35,9 +35,9 @@ StyledDialogView {
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.WordWrap
                 textFormat: Text.MarkdownText
-                text: "**InTheMix Beta v1.0.2**\n\n"
-                      + "- **Licence page removed: InTheMix is free.**\n"
-                      + "- **Cleaner About and file properties.**"
+                text: "**InTheMix Beta v1.0.3**\n\n"
+                      + "- **New: Help > Open log folder.** One click to the log files, to attach to a bug report.\n"
+                      + "- **Log files now live in an InTheMix folder.**"
             }
         }
 

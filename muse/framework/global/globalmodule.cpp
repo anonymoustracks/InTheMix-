@@ -26,6 +26,7 @@
 #include "modularity/ioc.h"
 #include "internal/globalconfiguration.h"
 
+#include "io/inthemixlogs.h"
 #include "logger.h"
 #include "logremover.h"
 #include "profiler.h"
@@ -141,7 +142,7 @@ void GlobalModule::onPreInit(const IApplication::RunMode& mode)
     //! Log file
     io::path_t logFilePath = "none";
 #ifndef MUSE_CONFIGURATION_IS_WEB
-    io::path_t logPath = m_configuration->userAppDataPath() + "/logs";
+    io::path_t logPath = io::inTheMixLogsPath(); // InTheMix: logs live in ...\InTheMix\logs
     fileSystem()->makePath(logPath);
 
     logFilePath = logPath;

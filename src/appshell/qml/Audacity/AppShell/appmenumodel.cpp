@@ -566,6 +566,7 @@ MenuItem* AppMenuModel::makeHelpMenu()
         //! Help rather than being hoisted up beside it.
         makeMenuItem("glidemix-manual"),
         makeMenuItem("report-bug"),
+        makeMenuItem("open-log-folder"),
         makeMenuItem("show-onboarding"),
         makeMenuItem("glidemix-website"),
         makeSeparator(),

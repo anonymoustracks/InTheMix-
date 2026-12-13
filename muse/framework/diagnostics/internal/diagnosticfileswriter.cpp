@@ -24,6 +24,7 @@
 
 #include "global/io/buffer.h"
 #include "global/io/file.h"
+#include "global/io/inthemixlogs.h"
 #include "global/serialization/zipwriter.h"
 
 #include "log.h"
@@ -80,7 +81,9 @@ Ret DiagnosticFilesWriter::writeDiagnosticFiles(const path_t& destinationPath)
 
 RetVal<muse::io::paths_t> DiagnosticFilesWriter::scanDir(const std::string& dirName)
 {
-    RetVal<io::paths_t> paths = fileSystem()->scanFiles(globalConfiguration()->userAppDataPath() + "/" + dirName,
+    const io::path_t dirPath = dirName == "logs" ? io::inTheMixLogsPath()
+                                                 : globalConfiguration()->userAppDataPath() + "/" + dirName;
+    RetVal<io::paths_t> paths = fileSystem()->scanFiles(dirPath,
                                                         { "*" },
                                                         ScanMode::FilesInCurrentDirAndSubdirs);
     return paths;

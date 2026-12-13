@@ -23,6 +23,7 @@
 
 #include "modularity/ioc.h"
 #include "global/iglobalconfiguration.h"
+#include "global/io/inthemixlogs.h"
 #include "interactive/iinteractiveuriregister.h"
 #include "rcommand/icommandsregister.h"
 #include "rcommand/icommandsstate.h"
@@ -100,7 +101,7 @@ void DiagnosticsModule::onInit(const IApplication::RunMode&)
 #endif
 
     const muse::io::path_t handlerPath = globalConf->appBinDirPath() + "/" + handlerFile;
-    const muse::io::path_t dumpsDir = globalConf->userAppDataPath() + "/logs/dumps";
+    const muse::io::path_t dumpsDir = muse::io::inTheMixLogsPath() + "/dumps";
     fileSystem()->makePath(dumpsDir);
 
     std::string serverUrl { MUSE_MODULE_DIAGNOSTICS_CRASHREPORT_URL };
