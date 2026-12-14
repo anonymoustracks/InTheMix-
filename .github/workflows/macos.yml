@@ -36,10 +36,12 @@ jobs:
           submodules: true
 
       - name: Tools
-        run: brew install ninja nasm pkg-config || true
+        run: brew install ninja nasm pkg-config ccache || true
 
       - name: ccache (faster rebuilds)
         uses: hendrikmuhs/ccache-action@v1.2
+        timeout-minutes: 10
+        continue-on-error: true
         with:
           key: mac-${{ matrix.flavor }}
           max-size: 4G
