@@ -42,15 +42,8 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
           HOMEBREW_NO_ENV_HINTS: '1'
-        run: brew install ninja nasm pkg-config ccache || true
-
-      - name: ccache (faster rebuilds)
-        uses: hendrikmuhs/ccache-action@v1.2
-        timeout-minutes: 10
-        continue-on-error: true
-        with:
-          key: mac-${{ matrix.flavor }}
-          max-size: 4G
+          HOMEBREW_NO_INSTALL_UPGRADE: '1'
+        run: brew install ninja nasm || true
 
       - name: Qt
         uses: jurplel/install-qt-action@v4
@@ -137,7 +130,6 @@ jobs:
             -DCMAKE_INSTALL_PREFIX="$PWD/dist/stage" \
             "-DCMAKE_OSX_ARCHITECTURES=$ARCHS" \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
-            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             $TESTS_OFF 2>&1 | tee configure.log
           st=${PIPESTATUS[0]}
           if [ "$st" -ne 0 ]; then
