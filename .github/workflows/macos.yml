@@ -22,7 +22,7 @@ jobs:
             runner: macos-15-intel
             archs: "arm64;x86_64"
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 360
+    timeout-minutes: 200
     env:
       QT_VERSION: "6.10.3"
       ORT_VERSION: "1.18.0"
@@ -36,6 +36,12 @@ jobs:
           submodules: true
 
       - name: Tools
+        timeout-minutes: 12
+        continue-on-error: true
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_INSTALL_CLEANUP: '1'
+          HOMEBREW_NO_ENV_HINTS: '1'
         run: brew install ninja nasm pkg-config ccache || true
 
       - name: ccache (faster rebuilds)
