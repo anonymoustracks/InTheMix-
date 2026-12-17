@@ -1,5 +1,8 @@
 # InTheMix by Anonymous Tracks
 
+> **Based on GlideMix by Cristian Hopota ([glidemix.com](https://glidemix.com)), GPL v3.**
+> InTheMix is a modified version of GlideMix Studio 1.3.13, with changes by Anonymous Tracks.
+
 **InTheMix** is a Windows app for building DJ mixes on your own computer, with your own music:
 drop your songs on the timeline and they are beat-matched and locked to the grid automatically,
 then export the finished mix as WAV or MP3. It follows the simple workflow of MixMeister Fusion.
