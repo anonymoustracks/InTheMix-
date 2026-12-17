@@ -357,7 +357,7 @@ QVariantList AboutModel::legalList() const
         QVariantMap app;
         app["name"] = appName();
         app["license"] = QStringLiteral("GPL-3.0");
-        app["copyright"] = muse::qtrc("appshell/about", "Free software: you can redistribute it and/or modify it under the terms of the GNU General Public License version 3.");
+        app["copyright"] = muse::qtrc("appshell/about", "InTheMix by Anonymous Tracks is a modified version of GlideMix by Cristian Hopota (glidemix.com), which is based on Audacity, copyright © 1999-2026 Audacity Team and others. Free software: you can redistribute it and/or modify it under the terms of the GNU General Public License version 3.");
         app["url"] = QString();
         app["files"] = QStringList { APP_LICENSE_FILE };
 

@@ -81,7 +81,7 @@ elseif(OS_IS_MAC)
     # one offered GlideMix's DMG as an "update"). No GlideMix signing key.
     set(SPARKLE_APPCAST_URL "https://anonymoustracks.com/inthemix-update/appcast.xml")
     set(SPARKLE_PUBLIC_ED_KEY "")
-    set(MACOSX_BUNDLE_COPYRIGHT "Copyright © 1999-2026. Published under the GNU General Public License version 3.")
+    set(MACOSX_BUNDLE_COPYRIGHT "InTheMix by Anonymous Tracks, a modified version of GlideMix by Cristian Hopota (glidemix.com), based on Audacity, Copyright © 1999-2026 Audacity Team and others. Published under the GNU General Public License version 3.")
 
     set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_RPATH};${QT_INSTALL_LIBS};@loader_path/../Frameworks")
 

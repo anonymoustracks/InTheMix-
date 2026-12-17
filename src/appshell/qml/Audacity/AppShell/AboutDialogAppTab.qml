@@ -255,9 +255,10 @@ ColumnLayout {
                         width: parent.width
                         horizontalAlignment: Text.AlignLeft
                         wrapMode: Text.WordWrap
-                        text: "<b>InTheMix by Anonymous Tracks</b> is based on <b>GlideMix Studio 1.3.13</b> (github.com/cristitm76/glidemix-releases), "
+                        text: "<b>Based on GlideMix by Cristian Hopota (glidemix.com), GPL v3.</b> "
+                              + "InTheMix by Anonymous Tracks is a modified version of GlideMix Studio 1.3.13, "
                               + "itself built on Audacity 4, MuseScore's framework and Mixxx's effects. Our changes are released under the same GPL v3; "
-                              + "the source code is available on request."
+                              + "the source code is at github.com/anonymoustracks/InTheMix-."
                         font: ui.theme.bodyFont
                     }
 

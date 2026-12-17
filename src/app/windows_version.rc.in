@@ -15,7 +15,7 @@ BEGIN
             VALUE "FileDescription",  "@MUSE_APP_TITLE_VERSION@"
             VALUE "FileVersion",      "@MUSE_APP_VERSION@"
             VALUE "InternalName",     "@MUSE_APP_NAME@@MUSE_APP_VERSION_MAJOR@"
-            VALUE "LegalCopyright",   "InTheMix by Anonymous Tracks. GNU General Public License version 3."
+            VALUE "LegalCopyright",   "InTheMix by Anonymous Tracks, a modified version of GlideMix by Cristian Hopota (glidemix.com), based on Audacity (C) 1999-2026 Audacity and others. GNU General Public License version 3."
             VALUE "OriginalFilename", "@MUSE_APP_NAME@.exe"
             VALUE "ProductName",      "@MUSE_APP_TITLE_VERSION@"
             VALUE "ProductVersion",   "@MUSE_APP_VERSION@"

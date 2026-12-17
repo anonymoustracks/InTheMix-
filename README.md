@@ -18,9 +18,10 @@ Ready-to-run installer: [anonymoustracks.com](https://anonymoustracks.com)
 
 InTheMix is free software, released under the **GNU General Public License v3** (see [LICENSE.txt](LICENSE.txt)).
 
-It is a fork of [GlideMix](https://github.com/cristitm76/glidemix-releases) 1.3.13 (GPL), which is built on
+**Based on GlideMix by Cristian Hopota ([glidemix.com](https://glidemix.com)), GPL v3.** InTheMix is a modified version of
+[GlideMix](https://github.com/cristitm76/glidemix-releases) 1.3.13, which is built on
 [Audacity](https://www.audacityteam.org/) 4 (GPL v3), the MuseScore framework (GPL v3) and Mixxx effects (GPL v2+).
-"GlideMix" and "Audacity" names and logos are not used by InTheMix. Third-party components and their licences are
+The "GlideMix" and "Audacity" names and logos are not used as the name or icon of InTheMix (they are trademarks of their owners). Third-party components and their licences are
 listed in [BUILDING-INTHEMIX.md](BUILDING-INTHEMIX.md); the installer ships every licence text in its `licenses` folder.
 
 Not included on purpose: GlideMix's `glidemix_phrases.onnx` model (no licence stated for it); InTheMix falls back
