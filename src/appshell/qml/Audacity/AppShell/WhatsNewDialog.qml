@@ -35,9 +35,10 @@ StyledDialogView {
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.WordWrap
                 textFormat: Text.MarkdownText
-                text: "**InTheMix Beta v1.0.3**\n\n"
-                      + "- **New: Help > Open log folder.** One click to the log files, to attach to a bug report.\n"
-                      + "- **Log files now live in an InTheMix folder.**"
+                text: "**InTheMix Beta v1.0.4**\n\n"
+                      + "- **Credits:** InTheMix is based on GlideMix by Cristian Hopota (glidemix.com), GPL v3. "
+                      + "The About box and the Legal tab now say so, with the original copyright notices.\n"
+                      + "- **Help > Open log folder** (since 1.0.3): one click to the log files, to attach to a bug report."
             }
         }
 
