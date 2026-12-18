@@ -15,3 +15,12 @@
 
 # GlideMix: analysis models are binary (git must never touch line endings)
 *.onnx binary
+
+# InTheMix: fonts and documents are binary. Without this, the "* text eol=lf" rule above
+# rewrote line endings inside the fonts and corrupted them (icons did not show on macOS).
+*.ttf binary
+*.otf binary
+*.ftx binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
