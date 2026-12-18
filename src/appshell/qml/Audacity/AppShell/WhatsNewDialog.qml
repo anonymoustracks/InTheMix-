@@ -35,8 +35,9 @@ StyledDialogView {
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.WordWrap
                 textFormat: Text.MarkdownText
-                text: "**InTheMix Beta v1.0.4**\n\n"
-                      + "- **Credits:** InTheMix is based on GlideMix by Cristian Hopota (glidemix.com), GPL v3. "
+                text: "**InTheMix Beta v1.0.5**\n\n"
+                      + "- **Mac: icons fixed.** The buttons showed horizontal lines instead of icons on macOS. Thanks for the report!\n"
+                      + "- **Credits** (since 1.0.4): InTheMix is based on GlideMix by Cristian Hopota (glidemix.com), GPL v3. "
                       + "The About box and the Legal tab now say so, with the original copyright notices.\n"
                       + "- **Help > Open log folder** (since 1.0.3): one click to the log files, to attach to a bug report."
             }
