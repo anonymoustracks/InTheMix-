@@ -94,7 +94,7 @@ std::optional<AnalyzerLaunch> findKeyAnalyzer()
     //! as an add-on in the user's data folder.
     for (const QString& linuxPath : {
             QCoreApplication::applicationDirPath() + QStringLiteral("/../lib/openkeyscan-analyzer/openkeyscan-analyzer"),
-            QDir::homePath() + QStringLiteral("/.local/share/Glidemix/Helpers/openkeyscan-analyzer/openkeyscan-analyzer") }) {
+            QDir::homePath() + QStringLiteral("/.local/share/InTheMix/Helpers/openkeyscan-analyzer/openkeyscan-analyzer") }) {
         if (executable(linuxPath)) {
             return AnalyzerLaunch { QFileInfo(linuxPath).canonicalFilePath(), {}, QFileInfo(linuxPath).canonicalPath() };
         }

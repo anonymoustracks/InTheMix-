@@ -186,13 +186,13 @@ void CoreMidiInPort::initCore()
         }
     };
 
-    result = MIDIClientCreate(CFSTR("GlideMix"), onCoreMidiNotificationReceived, this, &m_core->client);
+    result = MIDIClientCreate(CFSTR("InTheMix"), onCoreMidiNotificationReceived, this, &m_core->client);
     IF_ASSERT_FAILED(result == noErr) {
         LOGE() << "failed create midi input client";
         return;
     }
 
-    CFStringRef portName = CFSTR("GlideMix MIDI input port");
+    CFStringRef portName = CFSTR("InTheMix MIDI input port");
     if (__builtin_available(macOS 11.0, *)) {
         MIDIReceiveBlock receiveBlock = ^ (const MIDIEventList* eventList, void* /*srcConnRefCon*/) {
             const MIDIEventPacket* packet = eventList->packet;

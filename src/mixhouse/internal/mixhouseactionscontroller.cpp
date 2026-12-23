@@ -480,7 +480,7 @@ QString MixHouseActionsController::samplesRoot() const
 {
     // Next to the projects (Chris): the Projects folder's Samples folder.
     return (projectConfiguration() ? projectConfiguration()->userProjectsPath().toQString()
-            : QDir::homePath() + QStringLiteral("/Music/Glidemix/Projects")) + QStringLiteral("/Samples");
+            : QDir::homePath() + QStringLiteral("/Music/InTheMix/Projects")) + QStringLiteral("/Samples");
 }
 
 QString MixHouseActionsController::sampleSaveFolder() const

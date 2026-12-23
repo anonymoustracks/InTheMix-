@@ -62,7 +62,7 @@ QString au::mixhouse::mixHouseModelPath(const QString& fileName, const QString& 
     // bundle itself is signed and must not change.
     const QString appDir = QCoreApplication::applicationDirPath();
     const QString userModels = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
-                               + QStringLiteral("/Glidemix/models/");
+                               + QStringLiteral("/InTheMix/models/");
     for (const QString& candidate : { userModels + fileName,
                                       appDir + QStringLiteral("/../Resources/models/") + fileName,
                                       appDir + QStringLiteral("/models/") + fileName }) {

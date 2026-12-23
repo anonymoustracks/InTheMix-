@@ -69,6 +69,96 @@ static void crashCallback(int signum)
 #include "winleaktracker.h"
 #endif
 
+// InTheMix 1.0.6: the internal name changed from "Glidemix" to "InTheMix", so
+// InTheMix no longer shares its settings and library with GlideMix. On the
+// first start after the change, copy what an earlier InTheMix saved under the
+// old name (settings, library, analysis, waveforms) to the new folders. The old
+// folders are left as they are. Runs once (marker file), never overwrites.
+static const QString kOldName = QStringLiteral("Glidemix");
+static const QString kNewName = QStringLiteral("InTheMix");
+
+static QString inthemix_renamed(const QString& name)
+{
+    if (name == kOldName) {
+        return kNewName;
+    }
+    if (name.startsWith(kOldName + QLatin1Char('.'))) {   // Glidemix.ini
+        return kNewName + name.mid(kOldName.size());
+    }
+    return name;
+}
+
+static void inthemix_copyMerge(const QString& from, const QString& to)
+{
+    QDir().mkpath(to);
+    const QFileInfoList entries = QDir(from).entryInfoList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot | QDir::NoSymLinks);
+    for (const QFileInfo& e : entries) {
+        const QString target = to + QLatin1Char('/') + inthemix_renamed(e.fileName());
+        if (e.isDir()) {
+            const QString lower = e.fileName().toLower();
+            if (lower == QLatin1String("cache") || lower == QLatin1String("logs")) {
+                continue;   // rebuilt by the app
+            }
+            inthemix_copyMerge(e.filePath(), target);
+        } else if (!QFileInfo::exists(target)) {
+            QFile::copy(e.filePath(), target);
+        }
+    }
+}
+
+static void inthemix_migrateFromOldName()
+{
+    // Folders that hold "<base>/Glidemix/..." with the old name.
+    QStringList bases;
+    for (auto loc : { QStandardPaths::AppDataLocation, QStandardPaths::AppLocalDataLocation }) {
+        // <base>/InTheMix/InTheMix -> <base>. Plain string work: QDir::cdUp()
+        // does nothing when the folder doesn't exist yet, as here.
+        const QString p = QDir::fromNativeSeparators(QStandardPaths::writableLocation(loc));
+        bases << p.section(QLatin1Char('/'), 0, -3);
+    }
+    bases << QStandardPaths::writableLocation(QStandardPaths::ConfigLocation);
+#ifdef Q_OS_WIN
+    bases << QDir::fromNativeSeparators(qEnvironmentVariable("APPDATA"));
+#else
+    bases << QDir::homePath() + QStringLiteral("/Library/Application Support");
+#endif
+    bases.removeDuplicates();
+    bases.removeAll(QString());
+
+    const QString marker = bases.first() + QLatin1Char('/') + kNewName + QStringLiteral("/.migrated-from-glidemix");
+    if (QFileInfo::exists(marker)) {
+        return;
+    }
+    for (const QString& base : bases) {
+        const QString oldDir = base + QLatin1Char('/') + kOldName;
+        if (!base.isEmpty() && QFileInfo(oldDir).isDir()) {
+            inthemix_copyMerge(oldDir, base + QLatin1Char('/') + kNewName);
+        }
+    }
+
+    // Settings kept in the system store (registry on Windows, plist on macOS).
+    // macOS names the store after the organization domain (com.glidemix.Glidemix
+    // before, com.anonymoustracks.InTheMix now); Windows after the organization.
+#ifdef Q_OS_MAC
+    QSettings oldNative(QSettings::NativeFormat, QSettings::UserScope, QStringLiteral("glidemix.com"), kOldName);
+    QSettings newNative(QSettings::NativeFormat, QSettings::UserScope, QStringLiteral("anonymoustracks.com"), kNewName);
+#else
+    QSettings oldNative(QSettings::NativeFormat, QSettings::UserScope, kOldName, kOldName);
+    QSettings newNative(QSettings::NativeFormat, QSettings::UserScope, kNewName, kNewName);
+#endif
+    if (newNative.allKeys().isEmpty()) {
+        for (const QString& key : oldNative.allKeys()) {
+            newNative.setValue(key, oldNative.value(key));
+        }
+    }
+
+    QDir().mkpath(QFileInfo(marker).absolutePath());
+    QFile f(marker);
+    if (f.open(QIODevice::WriteOnly)) {
+        f.write("InTheMix 1.0.6: settings copied from the old Glidemix folders.\n");
+    }
+}
+
 int main(int argc, char** argv)
 {
 #ifndef MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT
@@ -107,13 +197,12 @@ int main(int argc, char** argv)
     }
 #endif
 
-    // GlideMix: one name for dev and release builds, so both use the same
-    // settings (Audacity keeps nightly and stable apart; we don't need to).
-    // Internal name: the settings domain (com.glidemix.Glidemix) and data
-    // folder (Application Support/Glidemix/Glidemix) are keyed by it. The
-    // name people see is "GlideMix" (bundle name, titles, texts); keep this
-    // one as it is, or everyone's settings move again.
-    const char* appName = "Glidemix";
+    // One name for dev and release builds, so both use the same settings.
+    // Internal name: the settings domain (com.anonymoustracks.InTheMix) and data
+    // folders (Application Support/InTheMix, %APPDATA%\InTheMix) are keyed by it.
+    // InTheMix 1.0.6 changed it from "Glidemix" (shared with GlideMix);
+    // inthemix_migrateFromOldName() copies the old settings over once.
+    const char* appName = "InTheMix";
 
 #ifdef Q_OS_WIN
     // NOTE: There are some problems with rendering the application window on some integrated graphics processors
@@ -127,9 +216,11 @@ int main(int argc, char** argv)
     QGuiApplication::styleHints()->setMousePressAndHoldInterval(250);
 
     QCoreApplication::setApplicationName(appName);
-    QCoreApplication::setOrganizationName("Glidemix");
-    QCoreApplication::setOrganizationDomain("glidemix.com");
+    QCoreApplication::setOrganizationName("InTheMix");
+    QCoreApplication::setOrganizationDomain("anonymoustracks.com");
     QCoreApplication::setApplicationVersion(MUSE_APP_VERSION);
+
+    inthemix_migrateFromOldName();
 
     // GlideMix: Interface size (View > Interface size, Preferences > Appearance,
     // the first-start wizard): the whole window at 50-200 %. Read here, before

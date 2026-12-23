@@ -37,11 +37,13 @@ inline QString userAppDataRoot()
 #endif
 }
 
-//! GlideMix's own data folder (library, waveforms, stems, helpers, presets):
-//! ~/Library/Application Support/Glidemix on macOS, %APPDATA%\Glidemix on Windows.
+//! InTheMix's own data folder (library, waveforms, stems, helpers, presets):
+//! ~/Library/Application Support/InTheMix on macOS, %APPDATA%\InTheMix on Windows.
+//! Until 1.0.5 it was ".../Glidemix", shared with GlideMix; main.cpp copies the
+//! old folder over on the first start of 1.0.6.
 inline QString glidemixDataDir()
 {
-    return userAppDataRoot() + QStringLiteral("/Glidemix");
+    return userAppDataRoot() + QStringLiteral("/InTheMix");
 }
 
 //! A file or folder inside glidemixDataDir(); `relative` has no leading slash.

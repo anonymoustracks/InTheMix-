@@ -165,9 +165,9 @@ Ret AlsaMidiInPort::connect(const MidiDeviceID& deviceID)
             return make_ret(Err::MidiFailedConnect, "failed open seq, err: " + std::string(snd_strerror(err)));
         }
 
-        snd_seq_set_client_name(m_alsa->midiIn, "GlideMix");
+        snd_seq_set_client_name(m_alsa->midiIn, "InTheMix");
         int port
-            = snd_seq_create_simple_port(m_alsa->midiIn, "GlideMix Input Port", SND_SEQ_PORT_CAP_WRITE, SND_SEQ_PORT_TYPE_MIDI_GENERIC);
+            = snd_seq_create_simple_port(m_alsa->midiIn, "InTheMix Input Port", SND_SEQ_PORT_CAP_WRITE, SND_SEQ_PORT_TYPE_MIDI_GENERIC);
         if (port < 0) {
             return make_ret(Err::MidiFailedConnect, "failed create port");
         }

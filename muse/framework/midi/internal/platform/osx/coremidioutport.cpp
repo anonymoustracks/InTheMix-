@@ -143,13 +143,13 @@ void CoreMidiOutPort::initCore()
         }
     };
 
-    result = MIDIClientCreate(CFSTR("GlideMix"), onCoreMidiNotificationReceived, this, &m_core->client);
+    result = MIDIClientCreate(CFSTR("InTheMix"), onCoreMidiNotificationReceived, this, &m_core->client);
     if (result != noErr) {
         LOGE() << "failed create midi output client";
         return;
     }
 
-    result = MIDIOutputPortCreate(m_core->client, CFSTR("GlideMix output port"), &m_core->outputPort);
+    result = MIDIOutputPortCreate(m_core->client, CFSTR("InTheMix output port"), &m_core->outputPort);
     if (result != noErr) {
         LOGE() << "failed create midi output port";
     }
