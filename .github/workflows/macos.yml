@@ -15,11 +15,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # macOS 26 runners: on 23-24 Dec 2026 the macos-15 ones were never
+          # assigned (5 tries, "not acquired by Runner"). MACOSX_DEPLOYMENT_TARGET
+          # below keeps the app running on macOS 13 and later.
           - flavor: arm64
-            runner: macos-15
+            runner: macos-26
             archs: arm64
           - flavor: universal
-            runner: macos-15-intel
+            runner: macos-26-intel
             archs: "arm64;x86_64"
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 200
