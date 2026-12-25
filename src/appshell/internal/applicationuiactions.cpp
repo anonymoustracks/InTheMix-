@@ -155,6 +155,15 @@ const UiActionList ApplicationUiActions::m_actions = {
              //: Action description: shown as a tooltip; can be a full sentence
              TranslatableString("action_description", "Open anonymoustracks.com")
              ),
+    // InTheMix: Anonymous Tracks' other free tools and plugins, from Help.
+    UiAction("anonymous-tracks-more",
+             au::context::UiCtxAny,
+             au::context::CTX_ANY,
+             //: Action title: shown as a menu item or a button label; keep it short
+             TranslatableString("action", "More free tools from Anonymous Tracks"),
+             //: Action description: shown as a tooltip; can be a full sentence
+             TranslatableString("action_description", "Free tools and plugins for DJs and producers on anonymoustracks.com")
+             ),
     UiAction("glidemix-manual",
              au::context::UiCtxAny,
              au::context::CTX_ANY,

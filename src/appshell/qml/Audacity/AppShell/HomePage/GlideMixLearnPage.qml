@@ -38,6 +38,12 @@ Rectangle {
         { icon: IconCode.GLOBE, title: qsTrc("appshell", "anonymoustracks.com"),
           text: qsTrc("appshell", "The InTheMix page: the latest version for Windows and Mac."),
           button: qsTrc("appshell", "Open the website"), url: root.siteUrl },
+        { icon: IconCode.STAR, title: qsTrc("appshell", "Free tools for producers"),
+          text: qsTrc("appshell", "Song key and BPM finder, copyright and AI music checkers and more, free on anonymoustracks.com."),
+          button: qsTrc("appshell", "See the free tools"), url: "https://anonymoustracks.com/free-tools/?utm_source=inthemix&utm_medium=app&utm_campaign=learn" },
+        { icon: IconCode.STAR, title: qsTrc("appshell", "Free VST plugins"),
+          text: qsTrc("appshell", "Free plugins from Anonymous Tracks for your DAW, like the Bassline Generator."),
+          button: qsTrc("appshell", "See the plugins"), url: "https://anonymoustracks.com/free-vst-plugins/?utm_source=inthemix&utm_medium=app&utm_campaign=learn" },
         { icon: IconCode.QUESTION_MARK, title: qsTrc("appshell", "Help and support"),
           text: qsTrc("appshell", "Something not working? Tell us what happened and we will look into it."),
           button: qsTrc("appshell", "Report a bug"), action: "report-bug" }

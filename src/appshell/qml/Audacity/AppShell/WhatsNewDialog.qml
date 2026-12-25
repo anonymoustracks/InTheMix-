@@ -39,6 +39,7 @@ StyledDialogView {
                       + "- **Own settings folder.** InTheMix now keeps its settings and library in an InTheMix folder, separate from GlideMix. "
                       + "Your library, analysis and settings are copied over automatically the first time you open this version.\n"
                       + "- **About box** now shows the InTheMix icon.\n"
+                      + "- **More free tools:** Help > More free tools from Anonymous Tracks, and new cards on the Learn page, lead to free tools and plugins for DJs and producers.\n"
                       + "- **Mac: icons fixed** (since 1.0.5).\n"
                       + "- **Credits** (since 1.0.4): InTheMix is based on GlideMix by Cristian Hopota (glidemix.com), GPL v3. "
                       + "The About box and the Legal tab now say so, with the original copyright notices.\n"

@@ -262,6 +262,24 @@ ColumnLayout {
                         font: ui.theme.bodyFont
                     }
 
+                    // InTheMix: where it comes from, with a link.
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.WordWrap
+                        textFormat: Text.RichText
+                        text: qsTrc("appshell/about", "Made by Anonymous Tracks. More free tools and plugins for DJs and producers at %1.")
+                              .arg("<a href=\"https://anonymoustracks.com/?utm_source=inthemix&amp;utm_medium=app&amp;utm_campaign=about\">anonymoustracks.com</a>")
+                        font: ui.theme.bodyFont
+                        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.NoButton
+                            cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        }
+                    }
+
                     // Steinberg's usage rules: the VST Compatible logo (their
                     // artwork, at least 20 mm wide) next to the trademark notice.
                     Row {

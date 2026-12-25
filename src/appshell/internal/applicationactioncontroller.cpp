@@ -109,6 +109,7 @@ void ApplicationActionController::init()
     dispatcher()->reg(this, "glidemix-manual", this, &ApplicationActionController::openUserGuide);
     dispatcher()->reg(this, "report-bug", this, &ApplicationActionController::openReportBug);
     dispatcher()->reg(this, "open-log-folder", this, &ApplicationActionController::openLogFolder);
+    dispatcher()->reg(this, "anonymous-tracks-more", [this]() { platformInteractive()->openUrl(std::string("https://anonymoustracks.com/free-tools/?utm_source=inthemix&utm_medium=app&utm_campaign=help-menu")); });
     dispatcher()->reg(this, "glidemix-help", [this]() { platformInteractive()->openUrl(std::string("https://anonymoustracks.com/inthemix/")); });
     dispatcher()->reg(this, "online-handbook", this, &ApplicationActionController::openOnlineHandbookPage);
     dispatcher()->reg(this, "ask-help", this, &ApplicationActionController::openAskForHelpPage);

@@ -569,6 +569,7 @@ MenuItem* AppMenuModel::makeHelpMenu()
         makeMenuItem("open-log-folder"),
         makeMenuItem("show-onboarding"),
         makeMenuItem("glidemix-website"),
+        makeMenuItem("anonymous-tracks-more"),
         makeSeparator(),
         // InTheMix is free: no licence item (GlideMix's sold keys).
         makeMenuItem("show-shortcuts"),
